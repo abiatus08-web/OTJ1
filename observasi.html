@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembar Observasi Diskusi Kelompok - AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .table-container {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        @media print {
+            .no-print { display: none; }
+            .table-container { max-height: none; overflow: visible; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6 fade-in">
+            <div class="text-center mb-4">
+                <h1 class="text-3xl font-bold text-indigo-800 mb-2">📋 Lembar Observasi Siswa</h1>
+                <h2 class="text-xl text-gray-700 mb-4">Diskusi Kelompok - Artificial Intelligence (AI)</h2>
+            </div>
+            
+            <!-- Info Kelas -->
+            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Kelas</label>
+                    <input type="text" id="className" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Contoh: XII IPA 1">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tanggal</label>
+                    <input type="date" id="observationDate" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Observer</label>
+                    <input type="text" id="observerName" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Nama guru/observer">
+                </div>
+            </div>
+
+            <!-- Keterangan Penilaian -->
+            <div class="bg-indigo-50 p-4 rounded-lg">
+                <h3 class="font-semibold text-indigo-800 mb-2">📝 Keterangan Penilaian:</h3>
+                <div class="grid md:grid-cols-3 gap-4 text-sm text-indigo-700">
+                    <div>
+                        <strong>Identifikasi Contoh AI:</strong><br>
+                        4 = Sangat Baik, 3 = Baik, 2 = Cukup, 1 = Kurang
+                    </div>
+                    <div>
+                        <strong>Pemahaman Konsep AI:</strong><br>
+                        4 = Sangat Baik, 3 = Baik, 2 = Cukup, 1 = Kurang
+                    </div>
+                    <div>
+                        <strong>Keaktifan:</strong><br>
+                        4 = Sangat Aktif, 3 = Aktif, 2 = Cukup Aktif, 1 = Kurang Aktif
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabel Observasi -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden fade-in">
+            <div class="table-container">
+                <table class="w-full text-sm">
+                    <thead class="bg-indigo-600 text-white sticky-header">
+                        <tr>
+                            <th class="px-3 py-3 text-center font-semibold">No</th>
+                            <th class="px-4 py-3 text-left font-semibold min-w-48">Nama Siswa</th>
+                            <th class="px-3 py-3 text-center font-semibold">Kelas</th>
+                            <th class="px-3 py-3 text-center font-semibold">Kelompok</th>
+                            <th class="px-3 py-3 text-center font-semibold min-w-32">Identifikasi<br>Contoh AI</th>
+                            <th class="px-3 py-3 text-center font-semibold min-w-32">Pemahaman<br>Konsep AI</th>
+                            <th class="px-3 py-3 text-center font-semibold min-w-32">Keaktifan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <!-- Rows akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="mt-6 flex flex-wrap gap-4 justify-center no-print">
+            <button onclick="fillSampleData()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+                📝 Isi Data Contoh
+            </button>
+            <button onclick="clearAllData()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+                🗑️ Hapus Semua Data
+            </button>
+            <button onclick="calculateSummary()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+                📊 Lihat Ringkasan
+            </button>
+            <button onclick="window.print()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+                🖨️ Cetak
+            </button>
+        </div>
+
+        <!-- Ringkasan -->
+        <div id="summary" class="hidden mt-6 bg-white rounded-lg shadow-lg p-6 fade-in">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">📊 Ringkasan Hasil Observasi</h3>
+            <div id="summaryContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Data nama siswa contoh
+        const sampleNames = [
+            "Ahmad Rizki Pratama", "Siti Nurhaliza", "Budi Santoso", "Dewi Sartika",
+            "Eko Prasetyo", "Fitri Handayani", "Gilang Ramadhan", "Hana Pertiwi",
+            "Indra Gunawan", "Jasmine Putri", "Kevin Wijaya", "Lestari Wulandari",
+            "Muhammad Fadil", "Nadia Safitri", "Oscar Pratama", "Putri Maharani",
+            "Qori Alamsyah", "Rina Septiani", "Satria Buana", "Tania Kusuma",
+            "Umar Faruq", "Vina Melati", "Wahyu Nugroho", "Xenia Clarissa",
+            "Yoga Pratama", "Zahra Amelia", "Arief Budiman", "Bella Anastasia",
+            "Candra Kirana", "Dimas Pradipta", "Elsa Permata", "Fajar Sidiq",
+            "Gita Savitri", "Hendra Wijaya", "Intan Permatasari", "Joko Susilo"
+        ];
+
+        // Inisialisasi tabel
+        function initializeTable() {
+            const tableBody = document.getElementById('studentTable');
+            let tableHTML = '';
+
+            for (let i = 1; i <= 36; i++) {
+                const kelompok = Math.ceil(i / 6); // 6 siswa per kelompok
+                tableHTML += `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="px-3 py-3 text-center font-medium">${i}</td>
+                        <td class="px-4 py-3">
+                            <input type="text" id="name_${i}" class="w-full px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" placeholder="Nama siswa ${i}">
+                        </td>
+                        <td class="px-3 py-3 text-center">
+                            <input type="text" id="class_${i}" class="w-20 px-2 py-1 border border-gray-300 rounded text-center focus:outline-none focus:ring-1 focus:ring-indigo-500" placeholder="Kelas">
+                        </td>
+                        <td class="px-3 py-3 text-center">
+                            <select id="group_${i}" class="w-16 px-2 py-1 border border-gray-300 rounded text-center focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                                <option value="">-</option>
+                                <option value="1" ${kelompok === 1 ? 'selected' : ''}>1</option>
+                                <option value="2" ${kelompok === 2 ? 'selected' : ''}>2</option>
+                                <option value="3" ${kelompok === 3 ? 'selected' : ''}>3</option>
+                                <option value="4" ${kelompok === 4 ? 'selected' : ''}>4</option>
+                                <option value="5" ${kelompok === 5 ? 'selected' : ''}>5</option>
+                                <option value="6" ${kelompok === 6 ? 'selected' : ''}>6</option>
+                            </select>
+                        </td>
+                        <td class="px-3 py-3 text-center">
+                            <select id="ai_example_${i}" class="w-16 px-2 py-1 border border-gray-300 rounded text-center focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                                <option value="">-</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </td>
+                        <td class="px-3 py-3 text-center">
+                            <select id="ai_concept_${i}" class="w-16 px-2 py-1 border border-gray-300 rounded text-center focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                                <option value="">-</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </td>
+                        <td class="px-3 py-3 text-center">
+                            <select id="activity_${i}" class="w-16 px-2 py-1 border border-gray-300 rounded text-center focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                                <option value="">-</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }
+
+            tableBody.innerHTML = tableHTML;
+        }
+
+        // Isi data contoh
+        function fillSampleData() {
+            if (confirm('Apakah Anda yakin ingin mengisi data contoh? Data yang sudah ada akan ditimpa.')) {
+                // Isi info kelas
+                document.getElementById('className').value = 'XII IPA 1';
+                document.getElementById('observationDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('observerName').value = 'Guru Informatika';
+
+                // Isi data siswa
+                for (let i = 1; i <= 36; i++) {
+                    document.getElementById(`name_${i}`).value = sampleNames[i-1];
+                    document.getElementById(`class_${i}`).value = 'XII IPA 1';
+                    
+                    // Random nilai untuk contoh
+                    const randomScore1 = Math.floor(Math.random() * 4) + 1;
+                    const randomScore2 = Math.floor(Math.random() * 4) + 1;
+                    const randomScore3 = Math.floor(Math.random() * 4) + 1;
+                    
+                    document.getElementById(`ai_example_${i}`).value = randomScore1;
+                    document.getElementById(`ai_concept_${i}`).value = randomScore2;
+                    document.getElementById(`activity_${i}`).value = randomScore3;
+                }
+                
+                alert('Data contoh berhasil diisi!');
+            }
+        }
+
+        // Hapus semua data
+        function clearAllData() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua data?')) {
+                // Hapus info kelas
+                document.getElementById('className').value = '';
+                document.getElementById('observationDate').value = '';
+                document.getElementById('observerName').value = '';
+
+                // Hapus data siswa
+                for (let i = 1; i <= 36; i++) {
+                    document.getElementById(`name_${i}`).value = '';
+                    document.getElementById(`class_${i}`).value = '';
+                    document.getElementById(`ai_example_${i}`).value = '';
+                    document.getElementById(`ai_concept_${i}`).value = '';
+                    document.getElementById(`activity_${i}`).value = '';
+                }
+                
+                // Sembunyikan ringkasan
+                document.getElementById('summary').classList.add('hidden');
+                
+                alert('Semua data berhasil dihapus!');
+            }
+        }
+
+        // Hitung ringkasan
+        function calculateSummary() {
+            let totalStudents = 0;
+            let aiExampleScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            let aiConceptScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            let activityScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            let groupData = {};
+
+            for (let i = 1; i <= 36; i++) {
+                const name = document.getElementById(`name_${i}`).value.trim();
+                if (name) {
+                    totalStudents++;
+                    
+                    const group = document.getElementById(`group_${i}`).value;
+                    const aiExample = document.getElementById(`ai_example_${i}`).value;
+                    const aiConcept = document.getElementById(`ai_concept_${i}`).value;
+                    const activity = document.getElementById(`activity_${i}`).value;
+
+                    if (aiExample) aiExampleScores[aiExample]++;
+                    if (aiConcept) aiConceptScores[aiConcept]++;
+                    if (activity) activityScores[activity]++;
+
+                    if (group) {
+                        if (!groupData[group]) groupData[group] = 0;
+                        groupData[group]++;
+                    }
+                }
+            }
+
+            // Tampilkan ringkasan
+            let summaryHTML = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-lg mb-3">📈 Statistik Penilaian</h4>
+                        <div class="space-y-3">
+                            <div class="bg-blue-50 p-3 rounded">
+                                <p class="font-medium">Total Siswa Dinilai: ${totalStudents}</p>
+                            </div>
+                            
+                            <div class="bg-green-50 p-3 rounded">
+                                <p class="font-medium mb-2">Identifikasi Contoh AI:</p>
+                                <div class="text-sm space-y-1">
+                                    <p>Sangat Baik (4): ${aiExampleScores[4]} siswa</p>
+                                    <p>Baik (3): ${aiExampleScores[3]} siswa</p>
+                                    <p>Cukup (2): ${aiExampleScores[2]} siswa</p>
+                                    <p>Kurang (1): ${aiExampleScores[1]} siswa</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-yellow-50 p-3 rounded">
+                                <p class="font-medium mb-2">Pemahaman Konsep AI:</p>
+                                <div class="text-sm space-y-1">
+                                    <p>Sangat Baik (4): ${aiConceptScores[4]} siswa</p>
+                                    <p>Baik (3): ${aiConceptScores[3]} siswa</p>
+                                    <p>Cukup (2): ${aiConceptScores[2]} siswa</p>
+                                    <p>Kurang (1): ${aiConceptScores[1]} siswa</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-purple-50 p-3 rounded">
+                                <p class="font-medium mb-2">Keaktifan:</p>
+                                <div class="text-sm space-y-1">
+                                    <p>Sangat Aktif (4): ${activityScores[4]} siswa</p>
+                                    <p>Aktif (3): ${activityScores[3]} siswa</p>
+                                    <p>Cukup Aktif (2): ${activityScores[2]} siswa</p>
+                                    <p>Kurang Aktif (1): ${activityScores[1]} siswa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-lg mb-3">👥 Distribusi Kelompok</h4>
+                        <div class="bg-indigo-50 p-3 rounded">
+            `;
+
+            for (let group in groupData) {
+                summaryHTML += `<p>Kelompok ${group}: ${groupData[group]} siswa</p>`;
+            }
+
+            summaryHTML += `
+                        </div>
+                        
+                        <div class="mt-4 bg-gray-50 p-3 rounded">
+                            <p class="font-medium mb-2">📝 Catatan:</p>
+                            <p class="text-sm text-gray-600">
+                                Ringkasan ini dibuat berdasarkan data yang telah diisi. 
+                                Pastikan semua data sudah lengkap sebelum mencetak laporan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            document.getElementById('summary').classList.remove('hidden');
+            document.getElementById('summary').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTable();
+            
+            // Set tanggal hari ini
+            document.getElementById('observationDate').value = new Date().toISOString().split('T')[0];
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989e7a7b3629fd0e',t:'MTc1OTY4MzY2MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

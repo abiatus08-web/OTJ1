@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD 1: Mengenal Kecerdasan Artifisial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        .worksheet-line {
+            border-bottom: 1px solid #d1d5db;
+            background: linear-gradient(to right, transparent 0%, transparent 95%, #d1d5db 95%, #d1d5db 100%);
+        }
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+            .bg-gradient-to-br { background: white !important; }
+            .shadow-lg { box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6 fade-in">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-bold text-indigo-800 mb-2">📚 LEMBAR KERJA PESERTA DIDIK</h1>
+                <h2 class="text-2xl font-semibold text-gray-700">LKPD 1: Mengenal Kecerdasan Artifisial</h2>
+            </div>
+
+            <!-- Identitas Kelompok -->
+            <div class="mb-8">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-800 mb-3">Nama Kelompok:</label>
+                        <input type="text" id="groupName" class="w-full px-4 py-3 border-b-2 border-gray-300 focus:border-indigo-500 focus:outline-none bg-transparent text-lg worksheet-line" placeholder="Masukkan nama kelompok">
+                    </div>
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-800 mb-3">Kelas:</label>
+                        <input type="text" id="className" class="w-full px-4 py-3 border-b-2 border-gray-300 focus:border-indigo-500 focus:outline-none bg-transparent text-lg worksheet-line" placeholder="Contoh: XII IPA 1">
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <label class="block text-lg font-semibold text-gray-800 mb-3">Anggota:</label>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="flex items-center">
+                            <span class="text-lg font-medium mr-3">1.</span>
+                            <input type="text" id="member1" class="flex-1 px-3 py-2 border-b-2 border-gray-300 focus:border-indigo-500 focus:outline-none bg-transparent worksheet-line" placeholder="Nama anggota 1">
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-lg font-medium mr-3">2.</span>
+                            <input type="text" id="member2" class="flex-1 px-3 py-2 border-b-2 border-gray-300 focus:border-indigo-500 focus:outline-none bg-transparent worksheet-line" placeholder="Nama anggota 2">
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-lg font-medium mr-3">3.</span>
+                            <input type="text" id="member3" class="flex-1 px-3 py-2 border-b-2 border-gray-300 focus:border-indigo-500 focus:outline-none bg-transparent worksheet-line" placeholder="Nama anggota 3">
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-lg font-medium mr-3">4.</span>
+                            <input type="text" id="member4" class="flex-1 px-3 py-2 border-b-2 border-gray-300 focus:border-indigo-500 focus:outline-none bg-transparent worksheet-line" placeholder="Nama anggota 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tujuan -->
+            <div class="bg-indigo-50 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold text-indigo-800 mb-3">🎯 Tujuan:</h3>
+                <p class="text-lg text-indigo-700">
+                    Mengidentifikasi contoh AI dalam kehidupan sehari-hari dan memahami cara kerjanya.
+                </p>
+            </div>
+
+            <!-- Petunjuk -->
+            <div class="bg-yellow-50 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold text-yellow-800 mb-3">📋 Petunjuk:</h3>
+                <ol class="list-decimal list-inside space-y-2 text-lg text-yellow-700">
+                    <li>Diskusikan dengan kelompokmu contoh penggunaan AI yang pernah kalian temui</li>
+                    <li>Tuliskan minimal 3 contoh pada tabel di bawah ini</li>
+                    <li>Jelaskan bagaimana AI tersebut membantu komunikasi</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Tabel Contoh AI -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6 fade-in">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">📊 Tabel Contoh AI dalam Kehidupan Sehari-hari</h3>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-gray-300">
+                    <thead>
+                        <tr class="bg-indigo-100">
+                            <th class="border border-gray-300 px-4 py-3 text-center font-bold text-gray-800 w-16">No</th>
+                            <th class="border border-gray-300 px-4 py-3 text-center font-bold text-gray-800">Contoh AI</th>
+                            <th class="border border-gray-300 px-4 py-3 text-center font-bold text-gray-800">Cara Kerja<br>(menurut pendapatmu)</th>
+                            <th class="border border-gray-300 px-4 py-3 text-center font-bold text-gray-800">Manfaat untuk Komunikasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border border-gray-300 px-4 py-4 text-center font-semibold">1</td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="ai_example_1" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Contoh: Google Assistant, Siri, ChatGPT, dll."></textarea>
+                            </td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="how_it_works_1" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Jelaskan bagaimana AI ini bekerja menurut pendapatmu..."></textarea>
+                            </td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="communication_benefit_1" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Bagaimana AI ini membantu komunikasi?"></textarea>
+                            </td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td class="border border-gray-300 px-4 py-4 text-center font-semibold">2</td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="ai_example_2" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Contoh AI kedua..."></textarea>
+                            </td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="how_it_works_2" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Cara kerja AI kedua..."></textarea>
+                            </td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="communication_benefit_2" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Manfaat untuk komunikasi..."></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="border border-gray-300 px-4 py-4 text-center font-semibold">3</td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="ai_example_3" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Contoh AI ketiga..."></textarea>
+                            </td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="how_it_works_3" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Cara kerja AI ketiga..."></textarea>
+                            </td>
+                            <td class="border border-gray-300 px-4 py-4">
+                                <textarea id="communication_benefit_3" rows="3" class="w-full resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 p-2 rounded" placeholder="Manfaat untuk komunikasi..."></textarea>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Refleksi Kelompok -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-6 fade-in">
+            <h3 class="text-xl font-bold text-gray-800 mb-6">🤔 Refleksi Kelompok</h3>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-lg font-semibold text-gray-800 mb-3">1. Hal menarik yang kami pelajari tentang AI adalah:</label>
+                    <textarea id="interesting_learning" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" placeholder="Tuliskan hal-hal menarik yang kalian pelajari tentang AI..."></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-lg font-semibold text-gray-800 mb-3">2. Pertanyaan yang masih kami miliki tentang AI:</label>
+                    <textarea id="remaining_questions" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none" placeholder="Tuliskan pertanyaan-pertanyaan yang masih ingin kalian ketahui tentang AI..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="flex flex-wrap gap-4 justify-center mb-6 no-print">
+            
+            <button onclick="clearAllData()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+                🗑️ Hapus Semua Data
+            </button>
+            <button onclick="saveData()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+                💾 Simpan Data
+            </button>
+            <button onclick="window.print()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition-all duration-200">
+                🖨️ Cetak LKPD
+            </button>
+        </div>
+
+        <!-- Status Penyimpanan -->
+        <div id="saveStatus" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4 text-center">
+            <strong>✅ Data berhasil disimpan!</strong> Data akan tersimpan di browser ini.
+        </div>
+    </div>
+
+    <script>
+        // Auto-save data saat user mengetik
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                autoSaveData();
+            });
+        });
+
+        // Load data saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+        });
+
+        function autoSaveData() {
+            const data = collectData();
+            localStorage.setItem('lkpd_ai_data', JSON.stringify(data));
+        }
+
+        function saveData() {
+            const data = collectData();
+            localStorage.setItem('lkpd_ai_data', JSON.stringify(data));
+            
+            // Tampilkan status
+            const status = document.getElementById('saveStatus');
+            status.classList.remove('hidden');
+            setTimeout(() => {
+                status.classList.add('hidden');
+            }, 3000);
+        }
+
+        function loadData() {
+            const savedData = localStorage.getItem('lkpd_ai_data');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                fillFormWithData(data);
+            }
+        }
+
+        function collectData() {
+            return {
+                groupName: document.getElementById('groupName').value,
+                className: document.getElementById('className').value,
+                member1: document.getElementById('member1').value,
+                member2: document.getElementById('member2').value,
+                member3: document.getElementById('member3').value,
+                member4: document.getElementById('member4').value,
+                ai_example_1: document.getElementById('ai_example_1').value,
+                how_it_works_1: document.getElementById('how_it_works_1').value,
+                communication_benefit_1: document.getElementById('communication_benefit_1').value,
+                ai_example_2: document.getElementById('ai_example_2').value,
+                how_it_works_2: document.getElementById('how_it_works_2').value,
+                communication_benefit_2: document.getElementById('communication_benefit_2').value,
+                ai_example_3: document.getElementById('ai_example_3').value,
+                how_it_works_3: document.getElementById('how_it_works_3').value,
+                communication_benefit_3: document.getElementById('communication_benefit_3').value,
+                interesting_learning: document.getElementById('interesting_learning').value,
+                remaining_questions: document.getElementById('remaining_questions').value
+            };
+        }
+
+        function fillFormWithData(data) {
+            Object.keys(data).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.value = data[key];
+                }
+            });
+        }
+
+        function fillSampleData() {
+            if (confirm('Apakah Anda yakin ingin mengisi data contoh? Data yang sudah ada akan ditimpa.')) {
+                const sampleData = {
+                    groupName: 'Kelompok AI Explorer',
+                    className: 'XII IPA 1',
+                    member1: 'Ahmad Rizki Pratama',
+                    member2: 'Siti Nurhaliza',
+                    member3: 'Budi Santoso',
+                    member4: 'Dewi Sartika',
+                    ai_example_1: 'Google Assistant',
+                    how_it_works_1: 'Menggunakan teknologi speech recognition untuk memahami suara manusia, kemudian memproses perintah menggunakan natural language processing dan memberikan respons yang sesuai.',
+                    communication_benefit_1: 'Memudahkan komunikasi dengan perangkat menggunakan suara, membantu mencari informasi dengan cepat, dan dapat berkomunikasi dalam berbagai bahasa.',
+                    ai_example_2: 'WhatsApp Smart Reply',
+                    how_it_works_2: 'Menganalisis pesan yang diterima menggunakan machine learning, kemudian menyarankan balasan yang sesuai berdasarkan konteks percakapan.',
+                    communication_benefit_2: 'Mempercepat proses membalas pesan, mengurangi waktu mengetik, dan memberikan saran balasan yang relevan dengan konteks.',
+                    ai_example_3: 'Google Translate',
+                    how_it_works_3: 'Menggunakan neural machine translation untuk menganalisis teks dalam satu bahasa dan mengkonversinya ke bahasa lain dengan mempertimbangkan konteks dan makna.',
+                    communication_benefit_3: 'Memungkinkan komunikasi lintas bahasa, membantu memahami teks dalam bahasa asing, dan mendukung komunikasi global.',
+                    interesting_learning: 'AI ternyata sudah sangat dekat dengan kehidupan kita sehari-hari. Hampir semua aplikasi yang kita gunakan memiliki fitur AI. Yang menarik adalah AI dapat belajar dari data dan semakin pintar seiring waktu.',
+                    remaining_questions: 'Bagaimana cara AI belajar dari data? Apakah AI bisa menggantikan pekerjaan manusia sepenuhnya? Bagaimana cara memastikan AI tidak disalahgunakan?'
+                };
+                
+                fillFormWithData(sampleData);
+                saveData();
+                alert('Data contoh berhasil diisi!');
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Apakah Anda yakin ingin menghapus semua data?')) {
+                inputs.forEach(input => {
+                    input.value = '';
+                });
+                localStorage.removeItem('lkpd_ai_data');
+                alert('Semua data berhasil dihapus!');
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989e8f36f370445e',t:'MTc1OTY4NDUxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

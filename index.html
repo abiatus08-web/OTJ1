@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pembelajaran AI - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8 fade-in">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="float text-6xl mb-4">🤖</div>
+            <h1 class="text-4xl font-bold mb-2">Portal Pembelajaran AI</h1>
+            <p class="text-xl opacity-90">Sistem Penilaian dan Observasi Artificial Intelligence</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-12">
+        <!-- Welcome Section -->
+        <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Selamat Datang di Portal Pembelajaran AI</h2>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                Platform komprehensif untuk mengelola pembelajaran Artificial Intelligence dengan sistem penilaian interaktif dan lembar observasi yang mudah digunakan.
+            </p>
+        </div>
+
+        <!-- Navigation Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <!-- Card LKPD -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in">
+                <div class="bg-gradient-to-r from-orange-400 to-red-500 p-6 text-white">
+                    <div class="text-4xl mb-3">📚</div>
+                    <h3 class="text-2xl font-bold mb-2">LKPD AI</h3>
+                    <p class="opacity-90">Lembar kerja mengenal kecerdasan artifisial</p>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-orange-500 mr-3">✓</span>
+                            <span>Identifikasi contoh AI</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-orange-500 mr-3">✓</span>
+                            <span>Analisis cara kerja AI</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-orange-500 mr-3">✓</span>
+                            <span>Refleksi kelompok</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-orange-500 mr-3">✓</span>
+                            <span>Auto-save jawaban</span>
+                        </div>
+                    </div>
+                    <a href="lkpd.html" class="block w-full bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold py-3 px-6 rounded-lg text-center transform hover:scale-105 transition-all duration-200">
+                        📖 Buka LKPD
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card Penilaian -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in">
+                <div class="bg-gradient-to-r from-green-400 to-blue-500 p-6 text-white">
+                    <div class="text-4xl mb-3">📝</div>
+                    <h3 class="text-2xl font-bold mb-2">Lembar Kerja Siswa</h3>
+                    <p class="opacity-90">Penilaian interaktif dengan sertifikat otomatis</p>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            <span>5 Soal pilihan ganda tentang AI</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            <span>1 Soal uraian prediksi masa depan AI</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            <span>Sertifikat digital otomatis</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-green-500 mr-3">✓</span>
+                            <span>Sistem penilaian real-time</span>
+                        </div>
+                    </div>
+                    <a href="penilaian.html" class="block w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white font-bold py-3 px-6 rounded-lg text-center transform hover:scale-105 transition-all duration-200">
+                        🚀 Mulai Penilaian
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card Observasi -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover fade-in">
+                <div class="bg-gradient-to-r from-purple-400 to-pink-500 p-6 text-white">
+                    <div class="text-4xl mb-3">📊</div>
+                    <h3 class="text-2xl font-bold mb-2">Lembar Observasi</h3>
+                    <p class="opacity-90">Observasi diskusi kelompok dengan tabel lengkap</p>
+                </div>
+                <div class="p-6">
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-purple-500 mr-3">✓</span>
+                            <span>Tabel untuk 36 siswa</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-purple-500 mr-3">✓</span>
+                            <span>Penilaian 3 aspek dengan skala 1-4</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-purple-500 mr-3">✓</span>
+                            <span>Ringkasan statistik otomatis</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <span class="text-purple-500 mr-3">✓</span>
+                            <span>Fitur cetak dan ekspor</span>
+                        </div>
+                    </div>
+                    <a href="observasi.html" class="block w-full bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-lg text-center transform hover:scale-105 transition-all duration-200">
+                        📋 Buka Observasi
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="bg-white rounded-xl shadow-lg p-8 mb-12 fade-in">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">🌟 Fitur Unggulan</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-3">⚡</div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Responsif & Cepat</h4>
+                    <p class="text-gray-600 text-sm">Interface yang responsif dan loading yang cepat di semua perangkat</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-3">🔒</div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Aman & Terpercaya</h4>
+                    <p class="text-gray-600 text-sm">Data tersimpan lokal di browser, tidak ada pengiriman ke server eksternal</p>
+                </div>
+                <div class="text-center p-4">
+                    <div class="text-3xl mb-3">🎨</div>
+                    <h4 class="font-semibold text-gray-800 mb-2">Desain Modern</h4>
+                    <p class="text-gray-600 text-sm">Antarmuka yang indah dan mudah digunakan untuk semua kalangan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid md:grid-cols-4 gap-4 mb-12">
+            <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg text-center fade-in">
+                <div class="text-2xl font-bold">3</div>
+                <div class="text-sm opacity-90">Modul Pembelajaran</div>
+            </div>
+            <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg text-center fade-in">
+                <div class="text-2xl font-bold">6</div>
+                <div class="text-sm opacity-90">Soal Evaluasi</div>
+            </div>
+            <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-lg text-center fade-in">
+                <div class="text-2xl font-bold">36</div>
+                <div class="text-sm opacity-90">Kapasitas Siswa</div>
+            </div>
+            <div class="bg-gradient-to-r from-pink-500 to-pink-600 text-white p-6 rounded-lg text-center fade-in">
+                <div class="text-2xl font-bold">3</div>
+                <div class="text-sm opacity-90">Aspek Penilaian</div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-8 fade-in">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">📚 Petunjuk Penggunaan</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                    <h4 class="font-semibold text-orange-800 mb-3">LKPD (Lembar Kerja):</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Klik "Buka LKPD" untuk mengerjakan lembar kerja</li>
+                        <li>Isi identitas kelompok dan anggota</li>
+                        <li>Diskusikan dan isi contoh AI</li>
+                        <li>Tulis refleksi kelompok</li>
+                    </ol>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-indigo-800 mb-3">Untuk Siswa:</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Klik "Mulai Penilaian" untuk mengerjakan soal</li>
+                        <li>Isi identitas dan jawab semua pertanyaan</li>
+                        <li>Dapatkan sertifikat jika memenuhi syarat</li>
+                        <li>Simpan atau cetak sertifikat Anda</li>
+                    </ol>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-purple-800 mb-3">Untuk Guru:</h4>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                        <li>Klik "Buka Observasi" untuk lembar penilaian</li>
+                        <li>Isi data kelas dan informasi observasi</li>
+                        <li>Nilai siswa berdasarkan 3 aspek penilaian</li>
+                        <li>Lihat ringkasan dan cetak laporan</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="mb-4">
+                <span class="text-2xl">🤖</span>
+                <span class="ml-2 text-lg font-semibold">Portal Pembelajaran AI</span>
+            </div>
+            <p class="text-gray-400 mb-4">
+                Sistem pembelajaran interaktif untuk memahami Artificial Intelligence
+            </p>
+            <div class="text-sm text-gray-500">
+                <p>&copy; 2024 Portal Pembelajaran AI. Dibuat dengan ❤️ untuk pendidikan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animasi fade-in saat scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe semua elemen dengan class fade-in
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Tambahkan efek hover pada cards
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-8px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        });
+
+        // Smooth scroll untuk navigasi internal (jika ada)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989e99a14713fd89',t:'MTc1OTY4NDkzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
